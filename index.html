@@ -193,7 +193,46 @@
         }
 
         .archive-section {
-            margin-top: 48px;
+            margin-top: 32px;
+        }
+
+        /* Playlists 접기/펼치기 버튼 */
+        .playlist-toggle-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0;
+            margin-bottom: 0;
+            border: none;
+            background: none;
+            font-family: inherit;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111111;
+            cursor: pointer;
+            text-align: left;
+            user-select: none;
+        }
+
+        .playlist-toggle-btn.active {
+            margin-bottom: 24px;
+        }
+
+        .playlist-toggle-btn .icon {
+            display: inline-block;
+            font-size: 1.1rem;
+            color: #888888;
+            transition: transform 0.3s ease, color 0.2s ease;
+        }
+
+        .playlist-toggle-btn:hover .icon {
+            color: #111111;
+        }
+
+        .playlist-toggle-btn.active .icon {
+            transform: rotate(180deg);
+            color: #111111;
         }
 
         /* === Latest CD 플레이어 === */
@@ -327,9 +366,13 @@
 
         /* === 기존 플레이리스트 그리드 === */
         .playlist-grid {
-            display: grid;
+            display: none;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 24px;
+        }
+
+        .playlist-grid.show {
+            display: grid;
         }
 
         .playlist-link {
@@ -421,8 +464,8 @@
 
         /* === 사진 갤러리 섹션 === */
         .photo-section {
-            margin-top: 60px;
-            padding-top: 40px;
+            margin-top: 32px;
+            padding-top: 28px;
             border-top: 1px solid #eeeeee;
         }
 
@@ -486,6 +529,9 @@
             }
             .article-block h2, .toggle-btn {
                 font-size: 1.18rem;
+            }
+            .playlist-toggle-btn {
+                font-size: 1.25rem;
             }
             .article-block p {
                 font-size: 0.96rem;
@@ -593,8 +639,12 @@
 
             <!-- 지난 플레이리스트 그리드 -->
             <div class="archive-section">
-                <h2 class="section-title">Playlists</h2>
-                <div class="playlist-grid">
+                <button type="button" class="playlist-toggle-btn" id="playlistToggleBtn" onclick="togglePlaylists()">
+                    <span>Playlists</span>
+                    <span class="icon">∨</span>
+                </button>
+
+                <div class="playlist-grid" id="playlistGrid">
 
                     <!-- 26년 11월 플레이리스트 -->
                     <a href="https://www.youtube.com/playlist?list=PLY-EzbUbBWlE" target="_blank" class="playlist-link">
@@ -910,6 +960,14 @@
             const stories = document.getElementById('moreStories');
             
             stories.classList.toggle('show');
+            btn.classList.toggle('active');
+        }
+
+        function togglePlaylists() {
+            const btn = document.getElementById('playlistToggleBtn');
+            const grid = document.getElementById('playlistGrid');
+
+            grid.classList.toggle('show');
             btn.classList.toggle('active');
         }
     </script>
