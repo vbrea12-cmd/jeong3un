@@ -74,10 +74,9 @@
         /* === 상단 Prologue 블록 === */
         .prologue-top {
             margin-top: 24px;
-            margin-bottom: 36px;
+            margin-bottom: 32px;
             padding-top: 4px;
-            padding-bottom: 28px;
-            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 8px;
         }
 
         .prologue-top h2 {
@@ -196,10 +195,10 @@
 
         /* === 히어로 이미지 === */
         .hero-photo {
-            margin: 36px 0 40px 0;
+            margin: 28px 0 36px 0;
+            padding-bottom: 36px;
+            border-bottom: 1px solid #f0f0f0;
             width: 100%;
-            border-radius: 12px;
-            overflow: hidden;
         }
 
         .hero-photo img {
@@ -207,6 +206,8 @@
             height: auto;
             display: block;
             object-fit: cover;
+            border-radius: 12px;
+            overflow: hidden;
         }
 
         /* === 공통 섹션 타이틀 === */
@@ -219,7 +220,7 @@
 
         /* === 플레이리스트 섹션 === */
         .playlist-section {
-            margin-top: 40px;
+            margin-top: 36px;
             padding-top: 0;
         }
 
@@ -416,6 +417,10 @@
             transition: background-color 0.18s ease;
         }
 
+        .playlist-row-link:last-child {
+            border-bottom: none;
+        }
+
         .playlist-row-link:hover {
             background-color: #fafafa;
         }
@@ -425,21 +430,21 @@
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            padding: 12px 6px;
+            padding: 13px 6px;
         }
 
         .row-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
             min-width: 0;
             flex: 1;
         }
 
         .row-thumb {
-            width: 44px;
-            height: 44px;
-            border-radius: 6px;
+            width: 56px;
+            height: 56px;
+            border-radius: 7px;
             object-fit: cover;
             flex-shrink: 0;
             background-color: #f0f0f0;
@@ -454,7 +459,7 @@
         }
 
         .row-main-title {
-            font-size: 1rem;
+            font-size: 1.02rem;
             color: #111111;
             font-weight: 700;
         }
@@ -468,17 +473,14 @@
         .row-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             flex-shrink: 0;
         }
 
-        .month-tag {
-            font-size: 0.8rem;
-            background-color: #f0f0f0;
-            color: #555555;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-weight: 600;
+        .month-text-plain {
+            font-size: 0.84rem;
+            color: #777777;
+            font-weight: 500;
             white-space: nowrap;
         }
 
@@ -590,21 +592,24 @@
                 width: 100%;
             }
             .playlist-row {
-                padding: 11px 4px;
+                padding: 12px 4px;
                 gap: 10px;
             }
             .row-left {
-                gap: 10px;
+                gap: 12px;
             }
             .row-thumb {
-                width: 40px;
-                height: 40px;
+                width: 48px;
+                height: 48px;
             }
             .row-main-title {
-                font-size: 0.95rem;
+                font-size: 0.96rem;
             }
             .row-subtitle {
                 font-size: 0.8rem;
+            }
+            .month-text-plain {
+                font-size: 0.78rem;
             }
             .row-play-chip {
                 padding: 4px 8px;
@@ -653,7 +658,7 @@
                     <div class="cd-info-area">
                         <div class="cd-top-line">
                             <div class="cd-title">마일드</div>
-                            <span class="cd-month-text">26.12</span>
+                            <span class="cd-month-text">26. 12.</span>
                         </div>
 
                         <span class="cd-play-underline">▶ Play</span>
@@ -681,7 +686,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.11</span>
+                                <span class="month-text-plain">26. 11.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -697,7 +702,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.10</span>
+                                <span class="month-text-plain">26. 10.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -712,7 +717,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.10</span>
+                                <span class="month-text-plain">26. 10.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -729,7 +734,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.09</span>
+                                <span class="month-text-plain">26. 9.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -744,7 +749,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.08</span>
+                                <span class="month-text-plain">26. 8.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -759,7 +764,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.07</span>
+                                <span class="month-text-plain">26. 7.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -774,7 +779,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.07</span>
+                                <span class="month-text-plain">26. 7.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -790,7 +795,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.06</span>
+                                <span class="month-text-plain">26. 6.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -805,7 +810,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.06</span>
+                                <span class="month-text-plain">26. 6.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -821,7 +826,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.05</span>
+                                <span class="month-text-plain">26. 5.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -836,7 +841,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.05</span>
+                                <span class="month-text-plain">26. 5.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -851,7 +856,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.04</span>
+                                <span class="month-text-plain">26. 4.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -866,7 +871,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.03</span>
+                                <span class="month-text-plain">26. 3.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -882,7 +887,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.02</span>
+                                <span class="month-text-plain">26. 2.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -898,7 +903,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.01</span>
+                                <span class="month-text-plain">26. 1.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -914,7 +919,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">26.01</span>
+                                <span class="month-text-plain">26. 1.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -930,7 +935,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">25.12</span>
+                                <span class="month-text-plain">25. 12.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -945,7 +950,7 @@
                                 </div>
                             </div>
                             <div class="row-right">
-                                <span class="month-tag">25.11</span>
+                                <span class="month-text-plain">25. 11.</span>
                                 <span class="row-play-chip">▶ Play</span>
                             </div>
                         </div>
@@ -1033,5 +1038,3 @@
 </body>
 </html>
 ```[cite: 1]
-
-혹시 리스트 행의 패딩이나 썸네일 크기를 조금 더 줄여서 더 촘촘하게 보고 싶으신가요?
