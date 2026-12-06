@@ -45,7 +45,7 @@
 
         /* === 상단 헤더 === */
         header {
-            margin-bottom: 32px;
+            margin-bottom: 24px;
         }
 
         header h1 {
@@ -73,11 +73,10 @@
 
         /* === 상단 Prologue 블록 === */
         .prologue-top {
-            margin-top: 28px;
+            margin-top: 24px;
             margin-bottom: 36px;
-            padding-top: 28px;
+            padding-top: 4px;
             padding-bottom: 28px;
-            border-top: 1px solid #eeeeee;
             border-bottom: 1px solid #f0f0f0;
         }
 
@@ -226,6 +225,8 @@
 
         .archive-section {
             margin-top: 44px;
+            padding-top: 36px;
+            border-top: 1px solid #eeeeee;
         }
 
         /* Playlists 접기/펼치기 버튼 */
@@ -248,7 +249,7 @@
         }
 
         .playlist-toggle-btn.active {
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .playlist-toggle-btn .icon {
@@ -396,76 +397,79 @@
             border-color: #111111;
         }
 
-        /* === 기존 플레이리스트 그리드 === */
-        .playlist-grid {
+        /* === 한 줄 컴팩트 플레이리스트 리스트 === */
+        .playlist-list {
             display: none;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
+            flex-direction: column;
+            border-top: 1px solid #f0f0f0;
         }
 
-        .playlist-grid.show {
-            display: grid;
+        .playlist-list.show {
+            display: flex;
         }
 
-        .playlist-link {
+        .playlist-row-link {
             text-decoration: none;
             color: inherit;
             display: block;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.18s ease;
         }
 
-        .playlist-card {
-            background-color: #ffffff;
-            border-radius: 12px;
-            border: 1px solid #e5e5e5;
-            padding: 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        .playlist-row-link:hover {
+            background-color: #fafafa;
         }
 
-        .playlist-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-        }
-
-        .playlist-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 12px;
-            gap: 12px;
-        }
-
-        .title-group {
+        .playlist-row {
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 6px;
         }
 
-        .card-thumb {
-            width: 52px;
-            height: 52px;
+        .row-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .row-thumb {
+            width: 44px;
+            height: 44px;
             border-radius: 6px;
             object-fit: cover;
             flex-shrink: 0;
             background-color: #f0f0f0;
         }
 
-        .title-text-wrap {
+        .row-title-wrap {
             display: flex;
-            flex-direction: column;
-            gap: 2px;
+            align-items: baseline;
+            gap: 8px;
+            min-width: 0;
+            flex-wrap: wrap;
         }
 
-        .main-title {
-            font-size: 1.1rem;
+        .row-main-title {
+            font-size: 1rem;
             color: #111111;
             font-weight: 700;
         }
 
-        .subtitle-text {
-            font-size: 0.88rem;
-            color: #666666;
+        .row-subtitle {
+            font-size: 0.86rem;
+            color: #777777;
             font-weight: 400;
+        }
+
+        .row-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
         .month-tag {
@@ -478,20 +482,25 @@
             white-space: nowrap;
         }
 
-        .btn-play {
-            display: flex;
+        .row-play-chip {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 12px;
-            margin-top: 12px;
-            background-color: #f8f9fa;
-            border: 1px solid #e9ecef;
-            border-radius: 8px;
-            font-size: 0.9rem;
+            gap: 4px;
+            font-size: 0.84rem;
             font-weight: 600;
-            color: #111111;
+            color: #333333;
+            background-color: #f8f9fa;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 4px 10px;
+            white-space: nowrap;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+
+        .playlist-row-link:hover .row-play-chip {
+            background-color: #111111;
+            border-color: #111111;
+            color: #ffffff;
         }
 
         /* === 사진 갤러리 섹션 === */
@@ -580,8 +589,26 @@
             .cd-info-area {
                 width: 100%;
             }
-            .playlist-grid {
-                grid-template-columns: 1fr;
+            .playlist-row {
+                padding: 11px 4px;
+                gap: 10px;
+            }
+            .row-left {
+                gap: 10px;
+            }
+            .row-thumb {
+                width: 40px;
+                height: 40px;
+            }
+            .row-main-title {
+                font-size: 0.95rem;
+            }
+            .row-subtitle {
+                font-size: 0.8rem;
+            }
+            .row-play-chip {
+                padding: 4px 8px;
+                font-size: 0.78rem;
             }
         }
     </style>
@@ -634,293 +661,293 @@
                 </div>
             </a>
 
-            <!-- 지난 플레이리스트 그리드 -->
+            <!-- 지난 플레이리스트 리스트 -->
             <div class="archive-section">
                 <button type="button" class="playlist-toggle-btn" id="playlistToggleBtn" onclick="togglePlaylists()">
                     <span>Playlists</span>
                     <span class="icon">∨</span>
                 </button>
 
-                <div class="playlist-grid" id="playlistGrid">
+                <div class="playlist-list" id="playlistGrid">
 
                     <!-- 26년 11월 플레이리스트 -->
-                    <a href="https://www.youtube.com/playlist?list=PLY-EzbUbBWlE" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-202611.jpg" class="card-thumb" alt="11월 월넛진">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">월넛진</span>
-                                        <span class="subtitle-text">walnut gin</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLY-EzbUbBWlE" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-202611.jpg" class="row-thumb" alt="11월 월넛진">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">월넛진</span>
+                                    <span class="row-subtitle">walnut gin</span>
                                 </div>
-                                <span class="month-tag">26.11</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
+                            <div class="row-right">
+                                <span class="month-tag">26.11</span>
+                                <span class="row-play-chip">▶ Play</span>
+                            </div>
                         </div>
                     </a>
 
                     <!-- 26년 10월 플레이리스트 -->
-                    <a href="https://www.youtube.com/playlist?list=PLPbm9dNklUHI" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-202610_1.jpg" class="card-thumb" alt="야근러쉬 Ⅱ">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">야근러쉬 Ⅱ</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLPbm9dNklUHI" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-202610_1.jpg" class="row-thumb" alt="야근러쉬 Ⅱ">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">야근러쉬 Ⅱ</span>
                                 </div>
-                                <span class="month-tag">26.10</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
+                            <div class="row-right">
+                                <span class="month-tag">26.10</span>
+                                <span class="row-play-chip">▶ Play</span>
+                            </div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLCDFrhogME2I" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-202610_2.jpg" class="card-thumb" alt="가을쿠키">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">가을쿠키</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLCDFrhogME2I" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-202610_2.jpg" class="row-thumb" alt="가을쿠키">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">가을쿠키</span>
                                 </div>
-                                <span class="month-tag">26.10</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
+                            <div class="row-right">
+                                <span class="month-tag">26.10</span>
+                                <span class="row-play-chip">▶ Play</span>
+                            </div>
                         </div>
                     </a>
 
                     <!-- 26년 9월 플레이리스트 -->
-                    <a href="https://www.youtube.com/playlist?list=PLYCWiYlV4fOo" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2609.jpg" class="card-thumb" alt="train, card">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">train, card</span>
-                                        <span class="subtitle-text">계절 카드 섞기</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLYCWiYlV4fOo" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2609.jpg" class="row-thumb" alt="train, card">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">train, card</span>
+                                    <span class="row-subtitle">계절 카드 섞기</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.09</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLBffsOY2jTQo" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2608.jpg" class="card-thumb" alt="8월">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">8월</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLBffsOY2jTQo" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2608.jpg" class="row-thumb" alt="8월">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">8월</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.08</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt_ZC9-bkKXz4m_LKsf5G3b0" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2607_1.jpg" class="card-thumb" alt="'26.07 (2)">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">🌿🌴🌞🍍🎫🥥🟤🍹</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt_ZC9-bkKXz4m_LKsf5G3b0" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2607_1.jpg" class="row-thumb" alt="'26.07 (2)">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">🌿🌴🌞🍍🎫🥥🟤🍹</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.07</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt9iJuMzWSbUuEEmXEgk0mdG" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2607_2.jpg" class="card-thumb" alt="Golden Orange Mirage">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">Golden Orange Mirage</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt9iJuMzWSbUuEEmXEgk0mdG" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2607_2.jpg" class="row-thumb" alt="Golden Orange Mirage">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">Golden Orange Mirage</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.07</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt9iebI1fqwFPWSJXSq0rLf8" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2606_1.jpg" class="card-thumb" alt="훈습">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">훈습</span>
-                                        <span class="subtitle-text">네게 밴 향이 좋은 걸 말하지 않아도 알아</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt9iebI1fqwFPWSJXSq0rLf8" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2606_1.jpg" class="row-thumb" alt="훈습">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">훈습</span>
+                                    <span class="row-subtitle">네게 밴 향이 좋은 걸 말하지 않아도 알아</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.06</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt_ZOa_V6LWRxGaOH0mvQtKL" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2606_2.jpg" class="card-thumb" alt="Sèche mes larmes">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">Sèche mes larmes, S’il te plaît.</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt_ZOa_V6LWRxGaOH0mvQtKL" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2606_2.jpg" class="row-thumb" alt="Sèche mes larmes">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">Sèche mes larmes, S’il te plaît.</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.06</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt8IWhT8AHQNoFEbPbXe_SK-" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2605_1.jpg" class="card-thumb" alt="어른선셋">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">어른선셋</span>
-                                        <span class="subtitle-text">어린 사랑의 종영을 축하하며</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt8IWhT8AHQNoFEbPbXe_SK-" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2605_1.jpg" class="row-thumb" alt="어른선셋">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">어른선셋</span>
+                                    <span class="row-subtitle">어린 사랑의 종영을 축하하며</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.05</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt9XKi5e_HrIU6jSdoccWBFE" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2605_2.jpg" class="card-thumb" alt="자기만의 방">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">자기만의 방</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt9XKi5e_HrIU6jSdoccWBFE" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2605_2.jpg" class="row-thumb" alt="자기만의 방">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">자기만의 방</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.05</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt8RI0k6qTKQ_YNaZNkZbmGM" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2604.jpg" class="card-thumb" alt="underrated dream">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">underrated dream</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt8RI0k6qTKQ_YNaZNkZbmGM" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2604.jpg" class="row-thumb" alt="underrated dream">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">underrated dream</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.04</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt9eKvs3boMtPgc_Zw0ooRBd" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2603.jpg" class="card-thumb" alt="humble">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">humble</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt9eKvs3boMtPgc_Zw0ooRBd" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2603.jpg" class="row-thumb" alt="humble">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">humble</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.03</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt-yRuYbZVkIV6LB2uy_3_FG" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2602.jpg" class="card-thumb" alt="waiting for tranquil sunshine">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">waiting for tranquil sunshine</span>
-                                        <span class="subtitle-text">winter storm is over:intro, 초봄이 노크해</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt-yRuYbZVkIV6LB2uy_3_FG" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2602.jpg" class="row-thumb" alt="waiting for tranquil sunshine">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">waiting for tranquil sunshine</span>
+                                    <span class="row-subtitle">winter storm is over:intro, 초봄이 노크해</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.02</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt-vcnNqMDGvjZdUhDN0cPeY" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2601_1.jpg" class="card-thumb" alt="와인샤베트">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">와인샤베트</span>
-                                        <span class="subtitle-text">flames driven</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt-vcnNqMDGvjZdUhDN0cPeY" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2601_1.jpg" class="row-thumb" alt="와인샤베트">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">와인샤베트</span>
+                                    <span class="row-subtitle">flames driven</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.01</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt-SxHlsWVPv9jY0R2q1KZ6t" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2601_2.jpg" class="card-thumb" alt="겨울도화지">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">겨울도화지</span>
-                                        <span class="subtitle-text">이불 살포시, 깨끗해</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt-SxHlsWVPv9jY0R2q1KZ6t" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2601_2.jpg" class="row-thumb" alt="겨울도화지">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">겨울도화지</span>
+                                    <span class="row-subtitle">이불 살포시, 깨끗해</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">26.01</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt99n3zZ4F_t_hTYaMpLXmUI" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2512.jpg" class="card-thumb" alt="연말캔디">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">연말캔디</span>
-                                        <span class="subtitle-text">연말은 달콤해</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt99n3zZ4F_t_hTYaMpLXmUI" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2512.jpg" class="row-thumb" alt="연말캔디">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">연말캔디</span>
+                                    <span class="row-subtitle">연말은 달콤해</span>
                                 </div>
+                            </div>
+                            <div class="row-right">
                                 <span class="month-tag">25.12</span>
+                                <span class="row-play-chip">▶ Play</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
                         </div>
                     </a>
 
-                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt8EnXJRLbnxU1Bh6ngbdQRO" target="_blank" class="playlist-link">
-                        <div class="playlist-card">
-                            <div class="playlist-header">
-                                <div class="title-group">
-                                    <img src="p-2511.jpg" class="card-thumb" alt="야근러쉬">
-                                    <div class="title-text-wrap">
-                                        <span class="main-title">야근러쉬</span>
-                                    </div>
+                    <a href="https://www.youtube.com/playlist?list=PLxMOuIrpKLt8EnXJRLbnxU1Bh6ngbdQRO" target="_blank" class="playlist-row-link">
+                        <div class="playlist-row">
+                            <div class="row-left">
+                                <img src="p-2511.jpg" class="row-thumb" alt="야근러쉬">
+                                <div class="row-title-wrap">
+                                    <span class="row-main-title">야근러쉬</span>
                                 </div>
-                                <span class="month-tag">25.11</span>
                             </div>
-                            <div class="btn-play">▶ P l a y</div>
+                            <div class="row-right">
+                                <span class="month-tag">25.11</span>
+                                <span class="row-play-chip">▶ Play</span>
+                            </div>
                         </div>
                     </a>
 
@@ -1005,3 +1032,6 @@
 
 </body>
 </html>
+```[cite: 1]
+
+혹시 리스트 행의 패딩이나 썸네일 크기를 조금 더 줄여서 더 촘촘하게 보고 싶으신가요?
